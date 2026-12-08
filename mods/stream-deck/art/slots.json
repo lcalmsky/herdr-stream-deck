@@ -1,0 +1,2190 @@
+{
+ "dpr": 2,
+ "units": "logical px; every PNG is 2x these numbers",
+ "clip": "clip every piece to the column (440 x H) or strip (W x 432) box",
+ "drawOrder": "layers[] in order, then usage keys (usage-key, bar-track, bar-fill clipped to the value), then keys",
+ "rules": {
+  "side": "width 440. panel height = H - 756; panel hidden under 120 (H < 876): body becomes 728 tall, centered. Body pieces span body_y-32 .. body_y+body_h+64 because they carry the drop shadow; clip everything to the 440 x H column.",
+  "strip": "height 432. left column L = W - 680: L >= 400 panel + 2 usage keys in a row; 191 <= L < 400 panel hidden, 2 usage keys stacked; L < 191 only keys, plate centered.",
+  "tiles": "tile pieces repeat along their axis without seams; clip the last tile with an overflow_hidden box",
+  "stretch": {
+   "side/body": {
+    "head": 104,
+    "tail": 136
+   },
+   "side/panel": {
+    "head": 96,
+    "tail": 24
+   },
+   "strip/body": {
+    "left": 80,
+    "right": 80
+   },
+   "strip/panel": {
+    "left": 160,
+    "right": 24
+   }
+  }
+ },
+ "keyLayers": {
+  "canvas": 136,
+  "offset": -12,
+  "note": "draw each layer at (key.x - 12, key.y - 12) size 136x136",
+  "order": [
+   "folder-<state> (folder keys only)",
+   "base",
+   "glow-<state>",
+   "icon",
+   "pressed",
+   "cursor"
+  ],
+  "files": {
+   "base": "key/base.png",
+   "glow": {
+    "turn": "key/glow-turn.png",
+    "done": "key/glow-done.png",
+    "stall": "key/glow-stall.png",
+    "work": "key/glow-work.png"
+   },
+   "cursor": "drawn: 3 px #FFFFFF border on the 112 px cap, radius 20 (key/cursor.png is unused)",
+   "pressed": "key/pressed.png",
+   "empty": "key/hole.png",
+   "folderTab": {
+    "turn": "key/folder-turn.png",
+    "done": "key/folder-done.png",
+    "stall": "key/folder-stall.png",
+    "work": "key/folder-work.png",
+    "neutral": "key/folder.png"
+   }
+  },
+  "rest": "base only at opacity 0.82",
+  "text": {
+   "topLine": {
+    "x": 12,
+    "y": 8,
+    "w": 88,
+    "h": 22
+   },
+   "bottom": {
+    "x": 12,
+    "y": 44,
+    "w": 88,
+    "h": 58,
+    "align": "bottom"
+   }
+  },
+  "icon": {
+   "x": 12,
+   "y": 12,
+   "size": 22,
+   "spinner": {
+    "x": 84,
+    "y": 14,
+    "size": 16
+   }
+  }
+ },
+ "side": {
+  "800": {
+   "H": 800,
+   "panelVisible": false,
+   "panel": null,
+   "layers": [
+    {
+     "fill": "#0A0B1A",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 800,
+     "note": "or side/bg-tile.png repeated on y"
+    },
+    {
+     "img": "side/glow-head.png",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 160
+    },
+    {
+     "img": "side/glow-tail.png",
+     "x": 0,
+     "y": 40,
+     "w": 440,
+     "h": 760
+    },
+    {
+     "img": "side/body-head.png",
+     "x": 0,
+     "y": 4,
+     "w": 440,
+     "h": 104
+    },
+    {
+     "img": "side/body-tile.png",
+     "x": 0,
+     "y": 108,
+     "w": 440,
+     "h": 584,
+     "tile": "y",
+     "tileSize": 8
+    },
+    {
+     "img": "side/body-tail.png",
+     "x": 0,
+     "y": 692,
+     "w": 440,
+     "h": 136
+    },
+    {
+     "img": "side/plate.png",
+     "x": 32,
+     "y": 48,
+     "w": 376,
+     "h": 620
+    },
+    {
+     "fill": "rgba(255,255,255,0.12)",
+     "x": 36,
+     "y": 674,
+     "w": 368,
+     "h": 1,
+     "note": "separator line"
+    }
+   ],
+   "keyPlate": {
+    "x": 32,
+    "y": 48,
+    "w": 376,
+    "h": 620
+   },
+   "keys": [
+    {
+     "slot": 0,
+     "x": 42,
+     "y": 58
+    },
+    {
+     "slot": 1,
+     "x": 164,
+     "y": 58
+    },
+    {
+     "slot": 2,
+     "x": 286,
+     "y": 58
+    },
+    {
+     "slot": 3,
+     "x": 42,
+     "y": 180
+    },
+    {
+     "slot": 4,
+     "x": 164,
+     "y": 180
+    },
+    {
+     "slot": 5,
+     "x": 286,
+     "y": 180
+    },
+    {
+     "slot": 6,
+     "x": 42,
+     "y": 302
+    },
+    {
+     "slot": 7,
+     "x": 164,
+     "y": 302
+    },
+    {
+     "slot": 8,
+     "x": 286,
+     "y": 302
+    },
+    {
+     "slot": 9,
+     "x": 42,
+     "y": 424
+    },
+    {
+     "slot": 10,
+     "x": 164,
+     "y": 424
+    },
+    {
+     "slot": 11,
+     "x": 286,
+     "y": 424
+    },
+    {
+     "slot": 12,
+     "x": 42,
+     "y": 546
+    },
+    {
+     "slot": 13,
+     "x": 164,
+     "y": 546
+    },
+    {
+     "slot": 14,
+     "x": 286,
+     "y": 546
+    }
+   ],
+   "usage": [
+    {
+     "x": 24,
+     "y": 680,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 12,
+      "y": 668,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 716,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 738,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 36,
+       "y": 684,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 36,
+        "y": 700,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 36,
+        "y": 722,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    },
+    {
+     "x": 225,
+     "y": 680,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 213,
+      "y": 668,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 716,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 738,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 237,
+       "y": 684,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 237,
+        "y": 700,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 237,
+        "y": 722,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "945": {
+   "H": 945,
+   "panelVisible": true,
+   "panel": {
+    "x": 24,
+    "y": 20,
+    "w": 392,
+    "h": 189,
+    "text": {
+     "x": 40,
+     "y": 36,
+     "w": 360,
+     "h": 157
+    }
+   },
+   "layers": [
+    {
+     "fill": "#0A0B1A",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 945,
+     "note": "or side/bg-tile.png repeated on y"
+    },
+    {
+     "img": "side/glow-head.png",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 160
+    },
+    {
+     "img": "side/glow-tail.png",
+     "x": 0,
+     "y": 185,
+     "w": 440,
+     "h": 760
+    },
+    {
+     "img": "side/body-head.png",
+     "x": 0,
+     "y": -24,
+     "w": 440,
+     "h": 104
+    },
+    {
+     "img": "side/body-tile.png",
+     "x": 0,
+     "y": 80,
+     "w": 440,
+     "h": 785,
+     "tile": "y",
+     "tileSize": 8
+    },
+    {
+     "img": "side/body-tail.png",
+     "x": 0,
+     "y": 865,
+     "w": 440,
+     "h": 136
+    },
+    {
+     "img": "side/panel-head.png",
+     "x": 24,
+     "y": 20,
+     "w": 392,
+     "h": 96
+    },
+    {
+     "img": "side/panel-tile.png",
+     "x": 24,
+     "y": 116,
+     "w": 392,
+     "h": 69,
+     "tile": "y",
+     "tileSize": 8
+    },
+    {
+     "img": "side/panel-tail.png",
+     "x": 24,
+     "y": 185,
+     "w": 392,
+     "h": 24
+    },
+    {
+     "img": "side/plate.png",
+     "x": 32,
+     "y": 221,
+     "w": 376,
+     "h": 620
+    },
+    {
+     "fill": "rgba(255,255,255,0.12)",
+     "x": 36,
+     "y": 847,
+     "w": 368,
+     "h": 1,
+     "note": "separator line"
+    }
+   ],
+   "keyPlate": {
+    "x": 32,
+    "y": 221,
+    "w": 376,
+    "h": 620
+   },
+   "keys": [
+    {
+     "slot": 0,
+     "x": 42,
+     "y": 231
+    },
+    {
+     "slot": 1,
+     "x": 164,
+     "y": 231
+    },
+    {
+     "slot": 2,
+     "x": 286,
+     "y": 231
+    },
+    {
+     "slot": 3,
+     "x": 42,
+     "y": 353
+    },
+    {
+     "slot": 4,
+     "x": 164,
+     "y": 353
+    },
+    {
+     "slot": 5,
+     "x": 286,
+     "y": 353
+    },
+    {
+     "slot": 6,
+     "x": 42,
+     "y": 475
+    },
+    {
+     "slot": 7,
+     "x": 164,
+     "y": 475
+    },
+    {
+     "slot": 8,
+     "x": 286,
+     "y": 475
+    },
+    {
+     "slot": 9,
+     "x": 42,
+     "y": 597
+    },
+    {
+     "slot": 10,
+     "x": 164,
+     "y": 597
+    },
+    {
+     "slot": 11,
+     "x": 286,
+     "y": 597
+    },
+    {
+     "slot": 12,
+     "x": 42,
+     "y": 719
+    },
+    {
+     "slot": 13,
+     "x": 164,
+     "y": 719
+    },
+    {
+     "slot": 14,
+     "x": 286,
+     "y": 719
+    }
+   ],
+   "usage": [
+    {
+     "x": 24,
+     "y": 853,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 12,
+      "y": 841,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 889,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 911,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 36,
+       "y": 857,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 36,
+        "y": 873,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 36,
+        "y": 895,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    },
+    {
+     "x": 225,
+     "y": 853,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 213,
+      "y": 841,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 889,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 911,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 237,
+       "y": 857,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 237,
+        "y": 873,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 237,
+        "y": 895,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "1080": {
+   "H": 1080,
+   "panelVisible": true,
+   "panel": {
+    "x": 24,
+    "y": 20,
+    "w": 392,
+    "h": 324,
+    "text": {
+     "x": 40,
+     "y": 36,
+     "w": 360,
+     "h": 292
+    }
+   },
+   "layers": [
+    {
+     "fill": "#0A0B1A",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 1080,
+     "note": "or side/bg-tile.png repeated on y"
+    },
+    {
+     "img": "side/glow-head.png",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 160
+    },
+    {
+     "img": "side/glow-tail.png",
+     "x": 0,
+     "y": 320,
+     "w": 440,
+     "h": 760
+    },
+    {
+     "img": "side/body-head.png",
+     "x": 0,
+     "y": -24,
+     "w": 440,
+     "h": 104
+    },
+    {
+     "img": "side/body-tile.png",
+     "x": 0,
+     "y": 80,
+     "w": 440,
+     "h": 920,
+     "tile": "y",
+     "tileSize": 8
+    },
+    {
+     "img": "side/body-tail.png",
+     "x": 0,
+     "y": 1000,
+     "w": 440,
+     "h": 136
+    },
+    {
+     "img": "side/panel-head.png",
+     "x": 24,
+     "y": 20,
+     "w": 392,
+     "h": 96
+    },
+    {
+     "img": "side/panel-tile.png",
+     "x": 24,
+     "y": 116,
+     "w": 392,
+     "h": 204,
+     "tile": "y",
+     "tileSize": 8
+    },
+    {
+     "img": "side/panel-tail.png",
+     "x": 24,
+     "y": 320,
+     "w": 392,
+     "h": 24
+    },
+    {
+     "img": "side/plate.png",
+     "x": 32,
+     "y": 356,
+     "w": 376,
+     "h": 620
+    },
+    {
+     "fill": "rgba(255,255,255,0.12)",
+     "x": 36,
+     "y": 982,
+     "w": 368,
+     "h": 1,
+     "note": "separator line"
+    }
+   ],
+   "keyPlate": {
+    "x": 32,
+    "y": 356,
+    "w": 376,
+    "h": 620
+   },
+   "keys": [
+    {
+     "slot": 0,
+     "x": 42,
+     "y": 366
+    },
+    {
+     "slot": 1,
+     "x": 164,
+     "y": 366
+    },
+    {
+     "slot": 2,
+     "x": 286,
+     "y": 366
+    },
+    {
+     "slot": 3,
+     "x": 42,
+     "y": 488
+    },
+    {
+     "slot": 4,
+     "x": 164,
+     "y": 488
+    },
+    {
+     "slot": 5,
+     "x": 286,
+     "y": 488
+    },
+    {
+     "slot": 6,
+     "x": 42,
+     "y": 610
+    },
+    {
+     "slot": 7,
+     "x": 164,
+     "y": 610
+    },
+    {
+     "slot": 8,
+     "x": 286,
+     "y": 610
+    },
+    {
+     "slot": 9,
+     "x": 42,
+     "y": 732
+    },
+    {
+     "slot": 10,
+     "x": 164,
+     "y": 732
+    },
+    {
+     "slot": 11,
+     "x": 286,
+     "y": 732
+    },
+    {
+     "slot": 12,
+     "x": 42,
+     "y": 854
+    },
+    {
+     "slot": 13,
+     "x": 164,
+     "y": 854
+    },
+    {
+     "slot": 14,
+     "x": 286,
+     "y": 854
+    }
+   ],
+   "usage": [
+    {
+     "x": 24,
+     "y": 988,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 12,
+      "y": 976,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 1024,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 1046,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 36,
+       "y": 992,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 36,
+        "y": 1008,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 36,
+        "y": 1030,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    },
+    {
+     "x": 225,
+     "y": 988,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 213,
+      "y": 976,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 1024,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 1046,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 237,
+       "y": 992,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 237,
+        "y": 1008,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 237,
+        "y": 1030,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "1400": {
+   "H": 1400,
+   "panelVisible": true,
+   "panel": {
+    "x": 24,
+    "y": 20,
+    "w": 392,
+    "h": 644,
+    "text": {
+     "x": 40,
+     "y": 36,
+     "w": 360,
+     "h": 612
+    }
+   },
+   "layers": [
+    {
+     "fill": "#0A0B1A",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 1400,
+     "note": "or side/bg-tile.png repeated on y"
+    },
+    {
+     "img": "side/glow-head.png",
+     "x": 0,
+     "y": 0,
+     "w": 440,
+     "h": 160
+    },
+    {
+     "img": "side/glow-tail.png",
+     "x": 0,
+     "y": 640,
+     "w": 440,
+     "h": 760
+    },
+    {
+     "img": "side/body-head.png",
+     "x": 0,
+     "y": -24,
+     "w": 440,
+     "h": 104
+    },
+    {
+     "img": "side/body-tile.png",
+     "x": 0,
+     "y": 80,
+     "w": 440,
+     "h": 1240,
+     "tile": "y",
+     "tileSize": 8
+    },
+    {
+     "img": "side/body-tail.png",
+     "x": 0,
+     "y": 1320,
+     "w": 440,
+     "h": 136
+    },
+    {
+     "img": "side/panel-head.png",
+     "x": 24,
+     "y": 20,
+     "w": 392,
+     "h": 96
+    },
+    {
+     "img": "side/panel-tile.png",
+     "x": 24,
+     "y": 116,
+     "w": 392,
+     "h": 524,
+     "tile": "y",
+     "tileSize": 8
+    },
+    {
+     "img": "side/panel-tail.png",
+     "x": 24,
+     "y": 640,
+     "w": 392,
+     "h": 24
+    },
+    {
+     "img": "side/plate.png",
+     "x": 32,
+     "y": 676,
+     "w": 376,
+     "h": 620
+    },
+    {
+     "fill": "rgba(255,255,255,0.12)",
+     "x": 36,
+     "y": 1302,
+     "w": 368,
+     "h": 1,
+     "note": "separator line"
+    }
+   ],
+   "keyPlate": {
+    "x": 32,
+    "y": 676,
+    "w": 376,
+    "h": 620
+   },
+   "keys": [
+    {
+     "slot": 0,
+     "x": 42,
+     "y": 686
+    },
+    {
+     "slot": 1,
+     "x": 164,
+     "y": 686
+    },
+    {
+     "slot": 2,
+     "x": 286,
+     "y": 686
+    },
+    {
+     "slot": 3,
+     "x": 42,
+     "y": 808
+    },
+    {
+     "slot": 4,
+     "x": 164,
+     "y": 808
+    },
+    {
+     "slot": 5,
+     "x": 286,
+     "y": 808
+    },
+    {
+     "slot": 6,
+     "x": 42,
+     "y": 930
+    },
+    {
+     "slot": 7,
+     "x": 164,
+     "y": 930
+    },
+    {
+     "slot": 8,
+     "x": 286,
+     "y": 930
+    },
+    {
+     "slot": 9,
+     "x": 42,
+     "y": 1052
+    },
+    {
+     "slot": 10,
+     "x": 164,
+     "y": 1052
+    },
+    {
+     "slot": 11,
+     "x": 286,
+     "y": 1052
+    },
+    {
+     "slot": 12,
+     "x": 42,
+     "y": 1174
+    },
+    {
+     "slot": 13,
+     "x": 164,
+     "y": 1174
+    },
+    {
+     "slot": 14,
+     "x": 286,
+     "y": 1174
+    }
+   ],
+   "usage": [
+    {
+     "x": 24,
+     "y": 1308,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 12,
+      "y": 1296,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 1344,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 1366,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 36,
+       "y": 1312,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 36,
+        "y": 1328,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 36,
+        "y": 1350,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    },
+    {
+     "x": 225,
+     "y": 1308,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 213,
+      "y": 1296,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 1344,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 1366,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 237,
+       "y": 1312,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 237,
+        "y": 1328,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 237,
+        "y": 1350,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "strip": {
+  "700": {
+   "W": 700,
+   "leftColumn": "keys",
+   "panel": null,
+   "usage": [],
+   "layers": [
+    {
+     "fill": "#0A0B1A",
+     "x": 0,
+     "y": 0,
+     "w": 700,
+     "h": 432,
+     "note": "or strip/bg-tile.png repeated on x"
+    },
+    {
+     "img": "strip/glow-left.png",
+     "x": 0,
+     "y": 0,
+     "w": 260,
+     "h": 432
+    },
+    {
+     "img": "strip/glow-right.png",
+     "x": -50.0,
+     "y": 0,
+     "w": 910,
+     "h": 432,
+     "note": "anchored to the key plate; draw after glow-left, overlap is fine (alpha)"
+    },
+    {
+     "img": "strip/body-left.png",
+     "x": 0,
+     "y": 0,
+     "w": 80,
+     "h": 432
+    },
+    {
+     "img": "strip/body-tile.png",
+     "x": 80,
+     "y": 0,
+     "w": 540,
+     "h": 432,
+     "tile": "x",
+     "tileSize": 8
+    },
+    {
+     "img": "strip/body-right.png",
+     "x": 620,
+     "y": 0,
+     "w": 80,
+     "h": 432
+    },
+    {
+     "img": "strip/plate.png",
+     "x": 40.0,
+     "y": 28,
+     "w": 620,
+     "h": 376
+    }
+   ],
+   "keyPlate": {
+    "x": 40.0,
+    "y": 28,
+    "w": 620,
+    "h": 376
+   },
+   "keys": [
+    {
+     "slot": 0,
+     "x": 50.0,
+     "y": 38
+    },
+    {
+     "slot": 1,
+     "x": 172.0,
+     "y": 38
+    },
+    {
+     "slot": 2,
+     "x": 294.0,
+     "y": 38
+    },
+    {
+     "slot": 3,
+     "x": 416.0,
+     "y": 38
+    },
+    {
+     "slot": 4,
+     "x": 538.0,
+     "y": 38
+    },
+    {
+     "slot": 5,
+     "x": 50.0,
+     "y": 160
+    },
+    {
+     "slot": 6,
+     "x": 172.0,
+     "y": 160
+    },
+    {
+     "slot": 7,
+     "x": 294.0,
+     "y": 160
+    },
+    {
+     "slot": 8,
+     "x": 416.0,
+     "y": 160
+    },
+    {
+     "slot": 9,
+     "x": 538.0,
+     "y": 160
+    },
+    {
+     "slot": 10,
+     "x": 50.0,
+     "y": 282
+    },
+    {
+     "slot": 11,
+     "x": 172.0,
+     "y": 282
+    },
+    {
+     "slot": 12,
+     "x": 294.0,
+     "y": 282
+    },
+    {
+     "slot": 13,
+     "x": 416.0,
+     "y": 282
+    },
+    {
+     "slot": 14,
+     "x": 538.0,
+     "y": 282
+    }
+   ]
+  },
+  "900": {
+   "W": 900,
+   "leftColumn": "usage",
+   "panel": null,
+   "usage": [
+    {
+     "x": 24,
+     "y": 139,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 12,
+      "y": 127,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 175,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 197,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 36,
+       "y": 143,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 36,
+        "y": 159,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 36,
+        "y": 181,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    },
+    {
+     "x": 24,
+     "y": 221,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 12,
+      "y": 209,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 257,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 279,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 36,
+       "y": 225,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 36,
+        "y": 241,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 36,
+        "y": 263,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    }
+   ],
+   "layers": [
+    {
+     "fill": "#0A0B1A",
+     "x": 0,
+     "y": 0,
+     "w": 900,
+     "h": 432,
+     "note": "or strip/bg-tile.png repeated on x"
+    },
+    {
+     "img": "strip/glow-left.png",
+     "x": 0,
+     "y": 0,
+     "w": 260,
+     "h": 432
+    },
+    {
+     "img": "strip/glow-right.png",
+     "x": 166,
+     "y": 0,
+     "w": 910,
+     "h": 432,
+     "note": "anchored to the key plate; draw after glow-left, overlap is fine (alpha)"
+    },
+    {
+     "img": "strip/body-left.png",
+     "x": 0,
+     "y": 0,
+     "w": 80,
+     "h": 432
+    },
+    {
+     "img": "strip/body-tile.png",
+     "x": 80,
+     "y": 0,
+     "w": 740,
+     "h": 432,
+     "tile": "x",
+     "tileSize": 8
+    },
+    {
+     "img": "strip/body-right.png",
+     "x": 820,
+     "y": 0,
+     "w": 80,
+     "h": 432
+    },
+    {
+     "img": "strip/plate.png",
+     "x": 256,
+     "y": 28,
+     "w": 620,
+     "h": 376
+    }
+   ],
+   "keyPlate": {
+    "x": 256,
+    "y": 28,
+    "w": 620,
+    "h": 376
+   },
+   "keys": [
+    {
+     "slot": 0,
+     "x": 266,
+     "y": 38
+    },
+    {
+     "slot": 1,
+     "x": 388,
+     "y": 38
+    },
+    {
+     "slot": 2,
+     "x": 510,
+     "y": 38
+    },
+    {
+     "slot": 3,
+     "x": 632,
+     "y": 38
+    },
+    {
+     "slot": 4,
+     "x": 754,
+     "y": 38
+    },
+    {
+     "slot": 5,
+     "x": 266,
+     "y": 160
+    },
+    {
+     "slot": 6,
+     "x": 388,
+     "y": 160
+    },
+    {
+     "slot": 7,
+     "x": 510,
+     "y": 160
+    },
+    {
+     "slot": 8,
+     "x": 632,
+     "y": 160
+    },
+    {
+     "slot": 9,
+     "x": 754,
+     "y": 160
+    },
+    {
+     "slot": 10,
+     "x": 266,
+     "y": 282
+    },
+    {
+     "slot": 11,
+     "x": 388,
+     "y": 282
+    },
+    {
+     "slot": 12,
+     "x": 510,
+     "y": 282
+    },
+    {
+     "slot": 13,
+     "x": 632,
+     "y": 282
+    },
+    {
+     "slot": 14,
+     "x": 754,
+     "y": 282
+    }
+   ]
+  },
+  "1080": {
+   "W": 1080,
+   "leftColumn": "full",
+   "panel": {
+    "x": 24,
+    "y": 20,
+    "w": 400,
+    "h": 308,
+    "text": {
+     "x": 40,
+     "y": 36,
+     "w": 368,
+     "h": 276
+    }
+   },
+   "usage": [
+    {
+     "x": 24,
+     "y": 340,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 12,
+      "y": 328,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 376,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 398,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 36,
+       "y": 344,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 36,
+        "y": 360,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 36,
+        "y": 382,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    },
+    {
+     "x": 225,
+     "y": 340,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 213,
+      "y": 328,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 376,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 398,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 237,
+       "y": 344,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 237,
+        "y": 360,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 237,
+        "y": 382,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    }
+   ],
+   "layers": [
+    {
+     "fill": "#0A0B1A",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 432,
+     "note": "or strip/bg-tile.png repeated on x"
+    },
+    {
+     "img": "strip/glow-left.png",
+     "x": 0,
+     "y": 0,
+     "w": 260,
+     "h": 432
+    },
+    {
+     "img": "strip/glow-right.png",
+     "x": 346,
+     "y": 0,
+     "w": 910,
+     "h": 432,
+     "note": "anchored to the key plate; draw after glow-left, overlap is fine (alpha)"
+    },
+    {
+     "img": "strip/body-left.png",
+     "x": 0,
+     "y": 0,
+     "w": 80,
+     "h": 432
+    },
+    {
+     "img": "strip/body-tile.png",
+     "x": 80,
+     "y": 0,
+     "w": 920,
+     "h": 432,
+     "tile": "x",
+     "tileSize": 8
+    },
+    {
+     "img": "strip/body-right.png",
+     "x": 1000,
+     "y": 0,
+     "w": 80,
+     "h": 432
+    },
+    {
+     "img": "strip/panel-left.png",
+     "x": 24,
+     "y": 20,
+     "w": 160,
+     "h": 308
+    },
+    {
+     "img": "strip/panel-tile.png",
+     "x": 184,
+     "y": 20,
+     "w": 216,
+     "h": 308,
+     "tile": "x",
+     "tileSize": 8
+    },
+    {
+     "img": "strip/panel-right.png",
+     "x": 400,
+     "y": 20,
+     "w": 24,
+     "h": 308
+    },
+    {
+     "img": "strip/plate.png",
+     "x": 436,
+     "y": 28,
+     "w": 620,
+     "h": 376
+    }
+   ],
+   "keyPlate": {
+    "x": 436,
+    "y": 28,
+    "w": 620,
+    "h": 376
+   },
+   "keys": [
+    {
+     "slot": 0,
+     "x": 446,
+     "y": 38
+    },
+    {
+     "slot": 1,
+     "x": 568,
+     "y": 38
+    },
+    {
+     "slot": 2,
+     "x": 690,
+     "y": 38
+    },
+    {
+     "slot": 3,
+     "x": 812,
+     "y": 38
+    },
+    {
+     "slot": 4,
+     "x": 934,
+     "y": 38
+    },
+    {
+     "slot": 5,
+     "x": 446,
+     "y": 160
+    },
+    {
+     "slot": 6,
+     "x": 568,
+     "y": 160
+    },
+    {
+     "slot": 7,
+     "x": 690,
+     "y": 160
+    },
+    {
+     "slot": 8,
+     "x": 812,
+     "y": 160
+    },
+    {
+     "slot": 9,
+     "x": 934,
+     "y": 160
+    },
+    {
+     "slot": 10,
+     "x": 446,
+     "y": 282
+    },
+    {
+     "slot": 11,
+     "x": 568,
+     "y": 282
+    },
+    {
+     "slot": 12,
+     "x": 690,
+     "y": 282
+    },
+    {
+     "slot": 13,
+     "x": 812,
+     "y": 282
+    },
+    {
+     "slot": 14,
+     "x": 934,
+     "y": 282
+    }
+   ]
+  },
+  "2000": {
+   "W": 2000,
+   "leftColumn": "full",
+   "panel": {
+    "x": 24,
+    "y": 20,
+    "w": 1320,
+    "h": 308,
+    "text": {
+     "x": 40,
+     "y": 36,
+     "w": 1288,
+     "h": 276
+    }
+   },
+   "usage": [
+    {
+     "x": 24,
+     "y": 340,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 12,
+      "y": 328,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 376,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 36,
+       "y": 398,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 36,
+       "y": 344,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 36,
+        "y": 360,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 36,
+        "y": 382,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    },
+    {
+     "x": 225,
+     "y": 340,
+     "w": 191,
+     "h": 72,
+     "img": {
+      "file": "usage/usage-key.png",
+      "x": 213,
+      "y": 328,
+      "w": 215,
+      "h": 96
+     },
+     "bars": [
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 376,
+       "w": 167,
+       "h": 4
+      },
+      {
+       "track": "usage/bar-track.png",
+       "fill": "usage/bar-fill.png",
+       "x": 237,
+       "y": 398,
+       "w": 167,
+       "h": 4
+      }
+     ],
+     "text": {
+      "name": {
+       "x": 237,
+       "y": 344,
+       "w": 167,
+       "h": 16
+      },
+      "rows": [
+       {
+        "x": 237,
+        "y": 360,
+        "w": 167,
+        "h": 14
+       },
+       {
+        "x": 237,
+        "y": 382,
+        "w": 167,
+        "h": 14
+       }
+      ]
+     }
+    }
+   ],
+   "layers": [
+    {
+     "fill": "#0A0B1A",
+     "x": 0,
+     "y": 0,
+     "w": 2000,
+     "h": 432,
+     "note": "or strip/bg-tile.png repeated on x"
+    },
+    {
+     "img": "strip/glow-left.png",
+     "x": 0,
+     "y": 0,
+     "w": 260,
+     "h": 432
+    },
+    {
+     "img": "strip/glow-right.png",
+     "x": 1266,
+     "y": 0,
+     "w": 910,
+     "h": 432,
+     "note": "anchored to the key plate; draw after glow-left, overlap is fine (alpha)"
+    },
+    {
+     "img": "strip/body-left.png",
+     "x": 0,
+     "y": 0,
+     "w": 80,
+     "h": 432
+    },
+    {
+     "img": "strip/body-tile.png",
+     "x": 80,
+     "y": 0,
+     "w": 1840,
+     "h": 432,
+     "tile": "x",
+     "tileSize": 8
+    },
+    {
+     "img": "strip/body-right.png",
+     "x": 1920,
+     "y": 0,
+     "w": 80,
+     "h": 432
+    },
+    {
+     "img": "strip/panel-left.png",
+     "x": 24,
+     "y": 20,
+     "w": 160,
+     "h": 308
+    },
+    {
+     "img": "strip/panel-tile.png",
+     "x": 184,
+     "y": 20,
+     "w": 1136,
+     "h": 308,
+     "tile": "x",
+     "tileSize": 8
+    },
+    {
+     "img": "strip/panel-right.png",
+     "x": 1320,
+     "y": 20,
+     "w": 24,
+     "h": 308
+    },
+    {
+     "img": "strip/plate.png",
+     "x": 1356,
+     "y": 28,
+     "w": 620,
+     "h": 376
+    }
+   ],
+   "keyPlate": {
+    "x": 1356,
+    "y": 28,
+    "w": 620,
+    "h": 376
+   },
+   "keys": [
+    {
+     "slot": 0,
+     "x": 1366,
+     "y": 38
+    },
+    {
+     "slot": 1,
+     "x": 1488,
+     "y": 38
+    },
+    {
+     "slot": 2,
+     "x": 1610,
+     "y": 38
+    },
+    {
+     "slot": 3,
+     "x": 1732,
+     "y": 38
+    },
+    {
+     "slot": 4,
+     "x": 1854,
+     "y": 38
+    },
+    {
+     "slot": 5,
+     "x": 1366,
+     "y": 160
+    },
+    {
+     "slot": 6,
+     "x": 1488,
+     "y": 160
+    },
+    {
+     "slot": 7,
+     "x": 1610,
+     "y": 160
+    },
+    {
+     "slot": 8,
+     "x": 1732,
+     "y": 160
+    },
+    {
+     "slot": 9,
+     "x": 1854,
+     "y": 160
+    },
+    {
+     "slot": 10,
+     "x": 1366,
+     "y": 282
+    },
+    {
+     "slot": 11,
+     "x": 1488,
+     "y": 282
+    },
+    {
+     "slot": 12,
+     "x": 1610,
+     "y": 282
+    },
+    {
+     "slot": 13,
+     "x": 1732,
+     "y": 282
+    },
+    {
+     "slot": 14,
+     "x": 1854,
+     "y": 282
+    }
+   ]
+  }
+ }
+}

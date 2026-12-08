@@ -1,0 +1,20 @@
+{
+  "layout:stream-deck": {
+    "ctrl-alt-p": "stream-deck.toggle",
+    "cmd-=": "stream-deck.font_in",
+    "cmd-+": "stream-deck.font_in",
+    "cmd--": "stream-deck.font_out",
+    "cmd-0": "stream-deck.font_reset",
+    "cmd-[": "stream-deck.history_back",
+    "cmd-]": "stream-deck.history_forward"
+  },
+  "layout:stream-deck-demo": {
+    "ctrl-alt-p": "stream-deck.toggle",
+    "cmd-=": "stream-deck.font_in",
+    "cmd-+": "stream-deck.font_in",
+    "cmd--": "stream-deck.font_out",
+    "cmd-0": "stream-deck.font_reset",
+    "cmd-[": "stream-deck.history_back",
+    "cmd-]": "stream-deck.history_forward"
+  }
+}

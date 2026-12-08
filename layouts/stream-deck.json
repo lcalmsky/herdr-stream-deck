@@ -1,0 +1,278 @@
+{
+  "id": "root",
+  "type": "row",
+  "titlebar": "none",
+  "traffic_lights": [
+    24,
+    14
+  ],
+  "theme": {
+    "light": "stream-deck",
+    "dark": "stream-deck"
+  },
+  "background": {
+    "image": "mods/stream-deck/art/back/land.png",
+    "fit": "cover"
+  },
+  "preview": "layouts/stream-deck.png",
+  "terminal_padding": [
+    12,
+    12
+  ],
+  "terminal_opacity": 1,
+  "resizable": false,
+  "options": {
+    "deck": {
+      "kind": "choice",
+      "label": "Deck",
+      "description": "Follows the window shape: right when wide, bottom when tall.",
+      "default": "side",
+      "choices": [
+        {
+          "value": "side",
+          "label": "Right"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "set": {
+        "side": {
+          "root": {
+            "background": {
+              "image": "mods/stream-deck/art/back/land.png",
+              "fit": "cover"
+            }
+          },
+          "side": {
+            "hidden": false
+          },
+          "bottom": {
+            "hidden": true
+          },
+          "rgap": {
+            "hidden": true
+          }
+        },
+        "bottom": {
+          "root": {
+            "background": {
+              "image": "mods/stream-deck/art/back/port.png",
+              "fit": "cover"
+            }
+          },
+          "side": {
+            "hidden": true
+          },
+          "bottom": {
+            "hidden": false
+          },
+          "rgap": {
+            "hidden": false
+          }
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "id": "probe",
+      "type": "block",
+      "size": {
+        "px": 0
+      },
+      "content": {
+        "mod": "stream-deck",
+        "props": {
+          "role": "probe"
+        }
+      }
+    },
+    {
+      "id": "rest",
+      "type": "column",
+      "size": {
+        "weight": 1
+      },
+      "children": [
+        {
+          "id": "upper",
+          "type": "row",
+          "size": {
+            "weight": 1
+          },
+          "children": [
+            {
+              "id": "lgap",
+              "type": "column",
+              "size": {
+                "px": 8
+              },
+              "children": []
+            },
+            {
+              "id": "terminals",
+              "type": "column",
+              "size": {
+                "weight": 1
+              },
+              "children": [
+                {
+                  "id": "tgap",
+                  "type": "column",
+                  "size": {
+                    "px": 8
+                  },
+                  "children": []
+                },
+                {
+                  "id": "card",
+                  "type": "column",
+                  "size": {
+                    "weight": 1
+                  },
+                  "background": "#FFFFFF12",
+                  "border": {
+                    "width": 1,
+                    "color": "#FFFFFF29"
+                  },
+                  "radius": 16,
+                  "shadow": "lg",
+                  "children": [
+                    {
+                      "id": "path",
+                      "type": "block",
+                      "size": {
+                        "px": 28
+                      },
+                      "window_drag": true,
+                      "content": {
+                        "mod": "stream-deck-path"
+                      }
+                    },
+                    {
+                      "id": "panes",
+                      "type": "row",
+                      "size": {
+                        "weight": 1
+                      },
+                      "children": [
+                        {
+                          "id": "pl",
+                          "type": "column",
+                          "size": {
+                            "px": 8
+                          },
+                          "children": []
+                        },
+                        {
+                          "id": "main",
+                          "type": "block",
+                          "size": {
+                            "weight": 1
+                          },
+                          "content": {
+                            "tab": "active",
+                            "pane": {
+                              "gap": 8,
+                              "radius": 12,
+                              "background": "#0B0E1F",
+                              "border": {
+                                "width": 1,
+                                "color": "#FFFFFF1A"
+                              },
+                              "focus": {
+                                "width": 2,
+                                "color": "#FFFFFF8C"
+                              },
+                              "veil": 0.15,
+                              "lone": true,
+                              "focus_lone": false,
+                              "header": {
+                                "content": {
+                                  "mod": "stream-deck-pane"
+                                },
+                                "height": 26,
+                                "position": "top",
+                                "reveal": "always"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "pr",
+                          "type": "column",
+                          "size": {
+                            "px": 8
+                          },
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cb",
+                      "type": "column",
+                      "size": {
+                        "px": 8
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "cgap",
+                  "type": "column",
+                  "size": {
+                    "px": 8
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "rgap",
+              "type": "column",
+              "size": {
+                "px": 8
+              },
+              "children": [],
+              "hidden": true
+            },
+            {
+              "id": "side",
+              "type": "block",
+              "size": {
+                "px": 440
+              },
+              "min": 320,
+              "max": 700,
+              "content": {
+                "mod": "stream-deck",
+                "props": {
+                  "role": "side"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bottom",
+          "type": "block",
+          "size": {
+            "px": 432
+          },
+          "hidden": true,
+          "content": {
+            "mod": "stream-deck",
+            "props": {
+              "role": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "ui_font": "Pretendard",
+  "font": "JetBrains Mono"
+}

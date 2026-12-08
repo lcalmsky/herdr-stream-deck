@@ -1,0 +1,9 @@
+{
+  "name": "herdr-stream-deck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test mods/",
+    "render": "tools/preview/render.sh"
+  }
+}
