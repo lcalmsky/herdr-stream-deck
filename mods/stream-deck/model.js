@@ -196,25 +196,33 @@ export function textWidth(text) {
 // SD-KEY-10: a mini character and its number share one glass pill, and the number always shows.
 export const MINI_PILL = { h: 20, padL: 2, gap: 3, padR: 7, radius: 8, text: 12, icon: 16, space: 6 };
 // Three kinds in the normal size run past the cap, so a row that would not fit uses this one.
-export const MINI_PILL_TIGHT = { h: 20, padL: 2, gap: 2, padR: 5, radius: 8, text: 11, icon: 14, space: 3 };
+export const MINI_PILL_TIGHT = { h: 20, padL: 2, gap: 2, padR: 5, radius: 8, text: 12, icon: 14, space: 3 };
 export const MINI_ROW_W = 100;
-export const miniPillW = (label, m = MINI_PILL) => m.padL + m.icon + m.gap + textWidth(label) * m.text / 12 + m.padR;
+// A pill without a kind is the "+N" fold: text only.
+export const miniPillW = (label, m = MINI_PILL, kind = "shell") =>
+  m.padL + (kind ? m.icon + m.gap : 4) + textWidth(label) * m.text / 12 + m.padR;
 
-/** SD-KEY-10 pill row under the character: one pill per kind, tight metrics when the normal row overflows the cap. */
+/** SD-KEY-10 pill row under the character: one pill per kind, tight metrics when the normal row overflows the cap,
+ * and when even that overflows (large counts) the trailing kinds fold into a "+N" pill so every number still shows. */
 export function miniRow(kinds) {
   const pills = [["shell", kinds?.shells], ["agent", kinds?.agents], ["monitor", kinds?.monitors]]
-    .filter(([, count]) => count > 0).map(([kind, count]) => ({ kind, label: String(count) }));
-  const rowW = (m) => pills.reduce((sum, pill) => sum + miniPillW(pill.label, m), 0) + Math.max(0, pills.length - 1) * m.space;
-  const m = rowW(MINI_PILL) <= MINI_ROW_W ? MINI_PILL : MINI_PILL_TIGHT;
+    .filter(([, count]) => count > 0).map(([kind, count]) => ({ kind, label: String(count), count }));
+  const rowW = (list, m) => list.reduce((sum, pill) => sum + miniPillW(pill.label, m, pill.kind), 0)
+    + Math.max(0, list.length - 1) * m.space;
+  const m = rowW(pills, MINI_PILL) <= MINI_ROW_W ? MINI_PILL : MINI_PILL_TIGHT;
+  let row = pills;
+  for (let keep = pills.length - 1; keep >= 1 && rowW(row, m) > MINI_ROW_W; keep--) {
+    const rest = pills.slice(keep).reduce((sum, pill) => sum + pill.count, 0);
+    row = [...pills.slice(0, keep), { kind: null, label: `+${rest}`, count: rest }];
+  }
   let x = 0;
-  return pills.map((pill) => {
-    const w = miniPillW(pill.label, m);
-    const out = { ...pill, x, w, m };
+  return row.map(({ kind, label }) => {
+    const w = miniPillW(label, m, kind);
+    const out = { kind, label, x, w, m };
     x += w + m.space;
     return out;
   });
 }
-
 
 /** SD-KEY-1 top row metrics shared by the renderer and the fit estimate. */
 export const KEY_TOP = { gap: 4, chipGap: 3, chipPadX: 3, chipH: 16 };

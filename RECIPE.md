@@ -66,8 +66,9 @@ Each key is a 112 px square glass cap scaled with the deck:
   `×N` pill at (58, 20), 24 px tall, radius 8, 13 px bold, `#FFFFFF29` with a `#FFFFFF38` border.
 - A background-work row sits at (12, 56): one 20 px pill (radius 8, 6 px apart) per kind present, each with a 16 px
   `minis/shell.png`, `minis/agent.png` or `minis/monitor.png` and its count in 12 px bold. When the normal row would pass 100 px (three kinds), every pill switches to a
-  tight size: 14 px character, 11 px count, 3 px apart, so the row stays inside the cap and every
-  number still shows.
+  tight size: 14 px character, 3 px apart, the count still 12 px. If even that passes 100 px (large
+  counts), the trailing kinds fold into one text-only `+N` pill, so the row stays inside the cap and every
+  job is still counted.
 - A custom key shows a 40 px kind icon (`custom-app`, `custom-folder`, `custom-link`,
   `custom-shortcut`), the kind in 12 px semibold `#B8C0CC` at (12, 56) (`App`, `Folder`, `Link`,
   `Shortcut`), its label at (12, 72) in 15 px bold, and its target at (12, 90) in 12 px `#B8C0CC`.

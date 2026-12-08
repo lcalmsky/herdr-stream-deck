@@ -1232,4 +1232,16 @@ test("the background pill row stays inside the key cap, and the numbers always s
   const last = three[three.length - 1];
   assert.ok(last.x + last.w <= MINI_ROW_W, `row ${last.x + last.w} fits ${MINI_ROW_W}`);
   assert.deepEqual(miniRow({}), []);
+  assert.equal(MINI_PILL_TIGHT.text, 12, "SD-TYPE-4: never below 12 px");
+  for (const kinds of [{ shells: 12, agents: 1, monitors: 1 }, { shells: 12, agents: 10, monitors: 11 },
+    { shells: 120, agents: 300, monitors: 99 }]) {
+    const row = miniRow(kinds);
+    const end = row.at(-1).x + row.at(-1).w;
+    assert.ok(end <= MINI_ROW_W, `${JSON.stringify(kinds)} ends at ${end}`);
+    const shown = row.reduce((sum, pill) => sum + Number(pill.label.replace("+", "")), 0);
+    assert.equal(shown, kinds.shells + kinds.agents + kinds.monitors, "every job is counted");
+  }
+  const folded = miniRow({ shells: 12, agents: 10, monitors: 11 });
+  assert.equal(folded.at(-1).kind, null);
+  assert.ok(folded.at(-1).label.startsWith("+"));
 });

@@ -114,7 +114,8 @@ function miniPill(kind, label, s, m = MINI_PILL) {
   return h_flex().h(m.h * s).items_center().gap(m.gap * s)
     .pl(m.padL * s).pr(m.padR * s).rounded(m.radius * s)
     .bg("#FFFFFF29").border_1().border_color("#FFFFFF38")
-    .child(pic(`minis/${kind}.png`, m.icon * s, m.icon * s).flex_none())
+    .when(Boolean(kind), (pill) => pill.child(pic(`minis/${kind}.png`, m.icon * s, m.icon * s).flex_none()))
+    .when(!kind, (pill) => pill.pl(6 * s))
     .child(div().text_size(textSize(m.text, s)).font_bold().text_color(C.panelText)
       .whitespace_nowrap().child(label));
 }
