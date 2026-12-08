@@ -184,8 +184,8 @@ function keyGroup(cell, rect, index, cursor, pressed, geometry, onActivate, s) {
     group.child(layer("key/pressed.png", s).id(`stream-deck-key-${index}-pressed`)
       .opacity(pressed ? 1 : 0).transition("opacity", { duration: 100 }));
   }
-  // The cursor is the cap's own rim (112 px cap, radius 20, at 12 in the 136 canvas), not a ring outside it.
-  group.child(div().absolute().left(12 * s).top(12 * s).w(112 * s).h(112 * s).rounded(20 * s)
+  // The cursor is the cap's own rim (112 px cap, radius 12, at 12 in the 136 canvas), not a ring outside it.
+  group.child(div().absolute().left(12 * s).top(12 * s).w(112 * s).h(112 * s).rounded(12 * s)
     .border(3 * s).border_color("#FFFFFF").id(`stream-deck-key-${index}-cursor`)
     .opacity(cursor === index ? 1 : 0).transition("opacity", { duration: 120 }));
 

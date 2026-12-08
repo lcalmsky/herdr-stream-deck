@@ -46,7 +46,7 @@
     "stall": "key/glow-stall.png",
     "work": "key/glow-work.png"
    },
-   "cursor": "drawn: 3 px #FFFFFF border on the 112 px cap, radius 20 (key/cursor.png is unused)",
+   "cursor": "drawn: 3 px #FFFFFF border on the 112 px cap, radius 12 (key/cursor.png is unused)",
    "pressed": "key/pressed.png",
    "empty": "key/hole.png",
    "folderTab": {

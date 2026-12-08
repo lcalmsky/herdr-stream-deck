@@ -77,7 +77,7 @@ Each key is a 112 px square glass cap scaled with the deck:
   `N sessions` in 12 px `#B8C0CC`. An empty cell is `key/hole.png`.
 - The cap is `key/base.png` (at 82 % opacity for Idle) with `key/tint-<state>.png` over it for
   Needs you, Done, Stalled and Working. The cursor is the cap's own rim: a 3 px `#FFFFFF` border,
-  112 px square with radius 20 at (12, 12) in the 136 px canvas. `key/pressed.png` marks the pressed cell.
+  112 px square with radius 12 at (12, 12) in the 136 px canvas. `key/pressed.png` marks the pressed cell.
 
 The detail panel shows the key under the cursor, a folder's session list, or, when the cursor is
 not on a key, the focused session's key, else the first key. Its header has a 28 px state
