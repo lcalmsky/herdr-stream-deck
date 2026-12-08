@@ -132,7 +132,7 @@ function countPill(cell, icons, s) {
   const label = `×${cell.list?.length ?? 0}`;
   const width = textWidth(label) * 13 / 12 + 16;
   return div().absolute().left(icons.count.x + 12 * s).top(icons.count.y + 12 * s)
-    .w(width * s).h(icons.count.h * s).h_flex().items_center().justify_center()
+    .w(width * s).h(icons.count.h).h_flex().items_center().justify_center()
     .rounded(8 * s).bg("#FFFFFF29").border_1().border_color("#FFFFFF38")
     .child(div().text_size(textSize(13, s)).font_bold().text_color(C.panelText).whitespace_nowrap().child(label));
 }

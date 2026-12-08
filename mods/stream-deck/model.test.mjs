@@ -1058,6 +1058,11 @@ test("both layout sections bind cmd-[ and cmd-] to the history walk and keep ctr
   }
 });
 
+test("ui.js takes the folder count pill height already scaled from the geometry", () => {
+  const source = readFileSync(new URL("./ui.js", import.meta.url), "utf8");
+  assert.ok(source.includes(".h(icons.count.h)") && !source.includes("icons.count.h * s"));
+});
+
 test("ui.js gives every motion element a stable cell id", () => {
   const source = readFileSync(new URL("./ui.js", import.meta.url), "utf8");
   for (const id of ["stream-deck-key-${index}`", "stream-deck-key-${index}-pressed",
@@ -1091,14 +1096,14 @@ test("deckScale keeps key-local slots free of the centering offset", () => {
   assert.ok(strip.plate.y > 28 * strip.scale, "bottom content should carry an oy at 800x600");
   for (const [label, g] of [["side", side], ["bottom", strip]]) {
     const s = g.scale;
-    assert.ok(near(g.keyText.label.x, 12 * s) && near(g.keyText.label.y, 56 * s), `${label} label offset`);
-    assert.ok(near(g.keyText.name.x, 12 * s) && near(g.keyText.name.y, 72 * s), `${label} name offset`);
-    assert.ok(near(g.keyText.sub.x, 12 * s) && near(g.keyText.sub.y, 90 * s), `${label} sub offset`);
-    assert.ok(near(g.keyIcon.x, 12 * s) && near(g.keyIcon.y, 12 * s), `${label} icon offset`);
-    assert.ok(near(g.keyIcon.gear.x, 38 * s) && near(g.keyIcon.gear.y, 11 * s), `${label} gear offset`);
-    assert.ok(near(g.keyIcon.mini.x, 12 * s) && near(g.keyIcon.mini.y, 56 * s), `${label} mini offset`);
-    assert.ok(near(g.keyText.title.x, 12 * s) && near(g.keyText.title.y, 76 * s), `${label} title offset`);
-    assert.ok(near(g.keyIcon.count.x, 58 * s) && near(g.keyIcon.count.y, 20 * s), `${label} count offset`);
+    assert.ok(near(g.keyText.label.x, 12 * s) && near(g.keyText.label.y, 52 * s), `${label} label offset`);
+    assert.ok(near(g.keyText.name.x, 12 * s) && near(g.keyText.name.y, 68 * s), `${label} name offset`);
+    assert.ok(near(g.keyText.sub.x, 12 * s) && near(g.keyText.sub.y, 86 * s), `${label} sub offset`);
+    assert.ok(near(g.keyIcon.x, 6 * s) && near(g.keyIcon.y, 6 * s), `${label} icon offset`);
+    assert.ok(near(g.keyIcon.gear.x, 32 * s) && near(g.keyIcon.gear.y, 5 * s), `${label} gear offset`);
+    assert.ok(near(g.keyIcon.mini.x, 12 * s) && near(g.keyIcon.mini.y, 46 * s), `${label} mini offset`);
+    assert.ok(near(g.keyText.title.x, 12 * s) && near(g.keyText.title.y, 72 * s), `${label} title offset`);
+    assert.ok(near(g.keyIcon.count.x, 52 * s) && near(g.keyIcon.count.y, 15 * s), `${label} count offset`);
   }
 });
 
@@ -1221,6 +1226,7 @@ test("panel link pills wrap to the next line instead of passing the panel edge",
 });
 
 test("the background pill row stays inside the key cap, and the numbers always show", () => {
+  assert.equal(MINI_ROW_W, 88, "the row leaves the same 12 px on the right as on the left of the 112 cap");
   const two = miniRow({ shells: 2, monitors: 1 });
   assert.deepEqual(two.map((pill) => pill.label), ["2", "1"]);
   assert.equal(two[0].m, MINI_PILL);

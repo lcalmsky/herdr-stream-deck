@@ -196,8 +196,8 @@ export function textWidth(text) {
 // SD-KEY-10: a mini character and its number share one glass pill, and the number always shows.
 export const MINI_PILL = { h: 20, padL: 2, gap: 3, padR: 7, radius: 8, text: 12, icon: 16, space: 6 };
 // Three kinds in the normal size run past the cap, so a row that would not fit uses this one.
-export const MINI_PILL_TIGHT = { h: 20, padL: 2, gap: 2, padR: 5, radius: 8, text: 12, icon: 14, space: 3 };
-export const MINI_ROW_W = 100;
+export const MINI_PILL_TIGHT = { h: 20, padL: 2, gap: 1, padR: 4, radius: 8, text: 12, icon: 14, space: 2 };
+export const MINI_ROW_W = 88;
 // A pill without a kind is the "+N" fold: text only.
 export const miniPillW = (label, m = MINI_PILL, kind = "shell") =>
   m.padL + (kind ? m.icon + m.gap : 4) + textWidth(label) * m.text / 12 + m.padR;
@@ -1102,19 +1102,20 @@ const SCALE_MAX = 1.6;
 const clampScale = (value) => Math.min(SCALE_MAX, Math.max(SCALE_MIN, Number(value) || 0));
 
 const KEY_TEXT = {
-  label: { x: 12, y: 56, w: 88, h: 16 },
-  name: { x: 12, y: 72, w: 88, h: 36 },
-  sub: { x: 12, y: 90, w: 88, h: 16 },
+  label: { x: 12, y: 52, w: 88, h: 16 },
+  name: { x: 12, y: 68, w: 88, h: 36 },
+  sub: { x: 12, y: 86, w: 88, h: 16 },
   // Session and folder keys: the name sits at the bottom in 13/700, two lines at most.
-  title: { x: 12, y: 76, w: 88, h: 32 },
+  title: { x: 12, y: 72, w: 88, h: 32 },
 };
+// Key art PNGs carry 6 px of transparent padding, so the icon box sits at 6 to put the visible art on the 12 px column the pills and text use.
 const KEY_ICON = {
-  x: 12,
-  y: 12,
+  x: 6,
+  y: 6,
   size: 40,
-  gear: { x: 38, y: 11, size: 16 },
-  mini: { x: 12, y: 56, size: 16, step: 18 },
-  count: { x: 58, y: 20, h: 24 },
+  gear: { x: 32, y: 5, size: 16 },
+  mini: { x: 12, y: 46, size: 16, step: 18 },
+  count: { x: 52, y: 15, h: 24 },
 };
 
 const rect = (x, y, w, h) => ({
